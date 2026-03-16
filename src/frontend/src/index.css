@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.12 0.018 268;
+    --foreground: 0.96 0.008 268;
+    --card: 0.16 0.022 268;
+    --card-foreground: 0.96 0.008 268;
+    --popover: 0.14 0.02 268;
+    --popover-foreground: 0.96 0.008 268;
+    --primary: 0.58 0.22 272;
+    --primary-foreground: 0.99 0.003 268;
+    --secondary: 0.2 0.028 268;
+    --secondary-foreground: 0.88 0.01 268;
+    --muted: 0.2 0.025 268;
+    --muted-foreground: 0.62 0.04 268;
+    --accent: 0.56 0.24 295;
+    --accent-foreground: 0.99 0.003 268;
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.99 0.003 268;
+    --border: 0.24 0.03 268;
+    --input: 0.22 0.03 268;
+    --ring: 0.58 0.22 272;
+    --radius: 1rem;
+    --chart-1: 0.65 0.22 272;
+    --chart-2: 0.65 0.2 295;
+    --chart-3: 0.65 0.18 180;
+    --chart-4: 0.65 0.2 145;
+    --chart-5: 0.65 0.2 55;
+    --sidebar: 0.13 0.02 268;
+    --sidebar-foreground: 0.96 0.008 268;
+    --sidebar-primary: 0.58 0.22 272;
+    --sidebar-primary-foreground: 0.99 0.003 268;
+    --sidebar-accent: 0.56 0.24 295;
+    --sidebar-accent-foreground: 0.99 0.003 268;
+    --sidebar-border: 0.24 0.03 268;
+    --sidebar-ring: 0.58 0.22 272;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    color-scheme: dark;
+  }
+}
+
+.balance-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(0.42 0.22 272) 0%,
+    oklch(0.38 0.24 295) 60%,
+    oklch(0.44 0.2 315) 100%
+  );
+}
+
+.app-bg {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    oklch(0.18 0.06 272) 0%,
+    oklch(0.11 0.018 268) 60%
+  );
+  min-height: 100dvh;
+}
+
+.glass-card {
+  background: oklch(0.18 0.025 268 / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(0.3 0.04 268 / 0.5);
+}
+
+.quick-action-btn {
+  @apply flex flex-col items-center gap-2 p-4 rounded-2xl transition-all duration-200 cursor-pointer;
+  background: oklch(0.2 0.03 268 / 0.8);
+  border: 1px solid oklch(0.28 0.04 268);
+}
+
+.quick-action-btn:hover {
+  background: oklch(0.24 0.05 272 / 0.9);
+  transform: translateY(-2px);
+}
+
+.quick-action-btn:active {
+  transform: translateY(0);
+}
+
+.bottom-nav {
+  background: oklch(0.14 0.022 268 / 0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid oklch(0.24 0.03 268);
+}
+
+.amount-positive {
+  color: oklch(0.75 0.18 152);
+}
+
+.amount-negative {
+  color: oklch(0.7 0.2 25);
+}
+
+/* Safe area */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Input styles */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
